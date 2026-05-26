@@ -11,7 +11,7 @@ A simple mass-remote KB Checking script for applied updates using a .txt file wi
 $ServerListPath = ".\serverlist.txt"
 $KBToCheck = "KB5046612"
 ```
-- .\serverlist.txt: Create a serverlist.txt and list each host name or IP address within their own line (no header)
+- .\serverlist.txt: Update serverlist.txt and list each host name or IP address within their own line (no header). Change .\serverlist.txt to it's proper location.
 
 **Example:**
 ```plaintext
