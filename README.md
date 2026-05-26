@@ -1,4 +1,6 @@
 # *Simple Administration PowerShell Scripts*
+
+
 ## Script: KB Checker (mass-remote)
 
 **Description:**
@@ -10,13 +12,17 @@ $ServerListPath = ".\serverlist.txt"
 $KBToCheck = "KB5046612"
 ```
 - .\serverlist.txt: Create a serverlist.txt and list each host name or IP address within their own line (no header)
+
 **Example:**
+```plaintext
 server01
 server02
 172.0.0.1
 172.0.0.2
-
+```
 - KB5046612: Replace this with the KB you are wanting to check for.
+
+---
 
 **Output:**
 - Uses Out-GridView to easily copy the results and paste into an excel worksheet. (Change this to a .csv output if preferred)
