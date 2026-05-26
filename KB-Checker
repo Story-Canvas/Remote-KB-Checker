@@ -1,6 +1,6 @@
 #---------------------------------------#
-#	    Created by: SC-Dev		#
-# 	CHECK README.MD BEFORE USE	#
+#	    Created by: SC-Dev	        	#
+# 	CHECK README.MD BEFORE USE	        #
 #---------------------------------------#
 
 $ServerListPath = ".\serverlist.txt"
