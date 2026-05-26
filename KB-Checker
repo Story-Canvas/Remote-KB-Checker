@@ -1,0 +1,45 @@
+#---------------------------------------#
+#	    Created by: SC-Dev		#
+# 	CHECK README.MD BEFORE USE	#
+#---------------------------------------#
+
+$ServerListPath = ".\serverlist.txt"
+
+##-------------------------------------------------------##
+
+$KBToCheck = "KB5046612"
+
+##-------------------------------------------------------##
+
+$Servers = Get-Content -Path $ServerListPath
+
+$Results = @()
+
+foreach ($Server in $Servers) {
+    Write-Host "Checking $Server for $KBToCheck..." -ForegroundColor Cyan
+
+    try {
+        $KBFound = Get-HotFix -ComputerName $Server -ErrorAction Stop | Where-Object {$_.HotFixID -eq $KBToCheck}
+
+        if ($KBFound) {
+            $Results += [PSCustomObject]@{
+                ServerName = $Server
+                KBStatus   = "Installed"
+            }
+        } else {
+            $Results += [PSCustomObject]@{
+                ServerName = $Server
+                KBStatus   = "Not Installed"
+            }
+        }
+    } catch {
+        $Results += [PSCustomObject]@{
+            ServerName = $Server
+            KBStatus   = "Error: $($_.Exception.Message)"
+        }
+    }
+}
+
+##--- Out-GridView results output ---##
+
+$Results | Out-GridView -Title "KB Check Results"
